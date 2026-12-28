@@ -1,0 +1,24 @@
+[Unit]
+Description=Coomi relay (end-to-end encrypted device handoff)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=coomi
+Group=coomi
+WorkingDirectory=/var/lib/coomi-relay
+Environment=PORT=3000
+Environment=DATABASE_PATH=/var/lib/coomi-relay/coomi-relay.sqlite
+Environment=MESSAGE_TTL_DAYS=7
+ExecStart=/usr/local/bin/coomi-relay
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/coomi-relay
+
+[Install]
+WantedBy=multi-user.target

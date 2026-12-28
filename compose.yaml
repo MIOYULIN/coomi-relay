@@ -1,0 +1,16 @@
+services:
+  coomi-relay:
+    image: ghcr.io/mioyulin/coomi-relay:latest
+    # 源码构建时改用下面两行，注释掉上面的 image：
+    # build: .
+    # image: coomi-relay:local
+    container_name: coomi-relay
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_PATH: /data/coomi-relay.sqlite
+      MESSAGE_TTL_DAYS: "7"
+    volumes:
+      - ./data:/data
