@@ -33,6 +33,17 @@ TMPDIR=$HOME/tmp CARGO_BUILD_JOBS=2 cargo test
 
 ## Docker 自托管
 
+直接使用预构建镜像（由 GitHub Actions 发布到 GHCR）：
+
+```bash
+docker run -d --name coomi-relay --restart unless-stopped -p 3000:3000 \
+  -e DATABASE_PATH=/data/coomi-relay.sqlite \
+  -v "$PWD/data:/data" \
+  ghcr.io/mioyulin/coomi-relay:latest
+```
+
+或本地构建：
+
 ```bash
 docker build -t coomi-relay .
 docker run --rm -p 3000:3000 \
